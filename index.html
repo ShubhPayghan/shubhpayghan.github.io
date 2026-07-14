@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Devidas Payghan - Resume</title>
+    <!-- Premium Google Font for an Ultra-Modern Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a; /* Sleek Deep Slate */
+            --accent: #2563eb;  /* Electric Tech Blue */
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --sidebar-width: 290px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.5;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .resume-container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 1100px;
+        }
+
+        /* ================= SIDEBAR (LEFT) ================= */
+        .sidebar {
+            background-color: var(--primary);
+            color: #f1f5f9;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile-container {
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 20px;
+        }
+
+        .avatar-placeholder {
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .title {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent);
+            padding-left: 8px;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.8rem;
+        }
+
+        .contact-list li {
+            word-break: break-all;
+        }
+
+        .contact-list a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-list a:hover {
+            color: white;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-group {
+            font-size: 0.8rem;
+        }
+
+        .skill-group-title {
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid #334155;
+        }
+
+        .education-item {
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+        }
+
+        .edu-degree {
+            font-weight: 600;
+            color: white;
+        }
+
+        .edu-inst {
+            color: #cbd5e1;
+            margin: 2px 0;
+        }
+
+        .edu-grade {
+            color: #38bdf8;
+            font-weight: 500;
+        }
+
+        /* ================= MAIN CONTENT (RIGHT) ================= */
+        .main-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .summary-text {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+        }
+
+        .item-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .item-org {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .item-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .bullet-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .bullet-list li {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .project-card {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--accent);
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .project-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .project-tech {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .project-desc {
+            font-size: 0.82rem;
+            color: var(--text-dark);
+        }
+
+        .declaration-text {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-style: italic;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .sign-area {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* ================= PRINT OPTIMIZATION ================= */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            .resume-container {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                min-height: 100%;
+            }
+            .sidebar {
+                background-color: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge {
+                background-color: #1e293b !important;
+                border: 1px solid #334155 !important;
+                color: #e2e8f0 !important;
+            }
+            .project-card {
+                background-color: #f8fafc !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="sidebar">
+            <div class="profile-container">
+                <div class="avatar-placeholder">SP</div>
+                <!--[cite: 1] -->
+                <h1 class="name">Shubham Payghan</h1>
+                <!--[cite: 1] -->
+                <p class="title">Developer & Educator</p>
+            </div>
+
+            <!-- CONTACT -->
+            <div>
+                <h2 class="sidebar-section-title">Contact</h2>
+                <ul class="contact-list">
+                    <!--[cite: 1] -->
+                    <li>📞 +91-7249394530</li>
+                    <!--[cite: 1] -->
+                    <li>✉️ <a href="mailto:payghanshubham70@gmail.com">payghanshubham70@gmail.com</a></li>
+                    <!--[cite: 1] -->
+                    <li>🔗 <a href="https://linkedin.com/in/shubham-payghan-63323316a" target="_blank">LinkedIn Profile</a></li>
+                    <!--[cite: 1] -->
+                    <li>💻 <a href="https://github.com/ShubhPayghan" target="_blank">GitHub Profile</a></li>
+                </ul>
+            </div>
+
+            <!-- TECH SKILLS -->
+            <div>
+                <h2 class="sidebar-section-title">Technical Skills</h2>
+                <div class="skills-container">
+                    <div class="skill-group">
+                        <div class="skill-group-title">Languages</div>
+                        <!--[cite: 1] -->
+                        <div class="skill-badges">
+                            <span class="badge">Python</span>
+                            <span class="badge">Java</span>
+                            <span class="badge">C++</span>
+                            <span class="badge">C</span>
+                            <span class="badge">Dart</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-group-title">Frameworks</div>
+                        <!--[cite: 1] -->
+                        <div class="skill-badges">
+                            <span class="badge">Django</span>
+                            <span class="badge">Spring Boot</span>
+                            <span class="badge">Flutter</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-group-title">Databases & OS</div>
+                        <!--[cite: 1] -->
+                        <div class="skill-badges">
+                            <span class="badge">MySQL</span>
+                            <span class="badge">RDBMS</span>
+                            <span class="badge">Linux</span>
+                            <span class="badge">Windows NT</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-group-title">Tools</div>
+                        <!--[cite: 1] -->
+                        <div class="skill-badges">
+                            <span class="badge">Git / GitHub</span>
+                            <span class="badge">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div>
+                <h2 class="sidebar-section-title">Education</h2>
+                <!--[cite: 1] -->
+                <div class="education-item">
+                    <p class="edu-degree">M.Sc. Mathematics</p>
+                    <p class="edu-inst">Yogeshwari Mahavidylaya</p>
+                    <p class="edu-grade">CGPA: 7.29</p>
+                </div>
+                <!--[cite: 1] -->
+                <div class="education-item" style="margin-bottom: 0;">
+                    <p class="edu-degree">B.Sc. Computer Science</p>
+                    <p class="edu-inst">Vaidyanath College</p>
+                    <p class="edu-grade">Percentage: 71.26%</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= RIGHT MAIN CONTENT ================= -->
+        <main class="main-content">
+            <!-- SUMMARY -->
+            <section>
+                <h2 class="section-header">Professional Summary</h2>
+                <!--[cite: 1] -->
+                <p class="summary-text">
+                    Versatile developer with a robust capability in integrating relational database structures with web applications and machine learning frameworks. Excel as both a modern backend developer and a cross-platform mobile developer specializing in scalable Flutter interfaces. Possess exceptional analytical logic reinforced by over 4 years of classroom and practical educator experience in technical computer science courses.
+                </p>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section>
+                <h2 class="section-header">Work Experience</h2>
+                <div class="experience-item">
+                    <div class="item-title-row">
+                        <!--[cite: 1] -->
+                        <span class="item-title">Computer Science Educator</span>
+                        <!--[cite: 1] -->
+                        <span class="item-date">2022 — Present</span>
+                    </div>
+                    <!--[cite: 1] -->
+                    <div class="item-org" style="margin-bottom: 8px;">Technical Academic Mentorship</div>
+                    <ul class="bullet-list">
+                        <!--[cite: 1] -->
+                        <li>Acquired 4+ years of teaching experience, structuring complex programming lessons across multiple high-level languages including Python, Java, and C++.</li>
+                        <!--[cite: 1] -->
+                        <li>Spearheaded logic building, memory management instruction, and object-oriented structure design labs for programming cohorts.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SELECTED PROJECTS -->
+            <section>
+                <h2 class="section-header">Featured Projects</h2>
+                <div class="projects-grid">
+                    <!--[cite: 1] -->
+                    <div class="project-card">
+                        <div class="project-name">TAIT Quiz Application</div>
+                        <div class="project-tech">Flutter | Dart | JSON State Management</div>
+                        <p class="project-desc">Designed a modern, clean Material UI exam-preparation platform capable of serving 1000+ dynamic questions across logical reasoning, pedagogy, and general studies with responsive UI design.</p>
+                    </div>
+                    <!--[cite: 1] -->
+                    <div class="project-card">
+                        <div class="project-name">Virtual File System (VFS)</div>
+                        <div class="project-tech">C Language | Terminal Simulation | Linux</div>
+                        <p class="project-desc">A research project studying internal Operating System kernels. Engineered a Linux-like command line terminal from scratch to create, edit, view statistics, and manage memory structures of target files.</p>
+                    </div>
+                    <!--[cite: 1] -->
+                    <div class="project-card">
+                        <div class="project-name">Automated Instagram Scraper</div>
+                        <div class="project-tech">Python 3 | Selenium | Web Automation</div>
+                        <p class="project-desc">Programmed an automated data-mining scraper script using Selenium to safely bypass security and fetch profile metadata and recent content streams based on user-input target lists.</p>
+                    </div>
+                    <!--[cite: 1] -->
+                    <div class="project-card">
+                        <div class="project-name">Multi-Threaded Chat Messenger</div>
+                        <div class="project-tech">Java | Multi-Threading | Socket Programming</div>
+                        <p class="project-desc">Architected a dual socket-based messaging framework, supporting concurrent user channels communicating through an optimized multithreaded client-to-server bridge.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DECLARATION -->
+            <section style="margin-top: auto;">
+                <!--[cite: 1] -->
+                <p class="declaration-text">
+                    I do hereby declare that all the above information is correct to the best of my knowledge and belief.
+                </p>
+                <div class="sign-area">
+                    <!--[cite: 1] -->
+                    <span>Place: Parli Vaijnath, India</span>
+                    <!--[cite: 1] -->
+                    <span style="text-align: right;">Shubham Devidas Payghan</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
